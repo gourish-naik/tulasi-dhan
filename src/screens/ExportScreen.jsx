@@ -26,25 +26,34 @@ export default function ExportScreen({ data }) {
 
         // Add summary
         doc.setFontSize(12);
-        doc.text(`Income: ₹${income.toLocaleString()}`, 14, 35);
-        doc.text(`Spent: ₹${expense.toLocaleString()}`, 14, 45);
-        doc.text(`Balance: ₹${balance.toLocaleString()}`, 14, 55);
+        const summary = [
+          ['Income', `₹${income.toLocaleString()}`],
+          ['Spent', `₹${expense.toLocaleString()}`],
+          ['Balance', `₹${balance.toLocaleString()}`],
+        ];
+        doc.autoTable({
+          body: summary,
+          startY: 30,
+          theme: 'plain',
+          styles: { fontSize: 12, cellPadding: 2 },
+        });
 
         // Table
         const tableData = data.map(item => [
           item.title,
           `₹${item.amount.toLocaleString()}`,
           item.type === 'income' ? 'Income' : 'Expense',
-          item.tags || ''
+          item.tags || '',
+          new Date(item.date).toLocaleDateString('en-IN'),
         ]);
 
         doc.autoTable({
-          head: [['Title', 'Amount', 'Type', 'Tags']],
+          head: [['Title', 'Amount', 'Type', 'Tags', 'Date']],
           body: tableData,
-          startY: 70,
+          startY: doc.autoTable.previous.finalY + 10,
           theme: 'striped',
           styles: { fontSize: 10 },
-          headStyles: { fillColor: [29, 78, 216] }, // primary
+          headStyles: { fillColor: [45, 85, 255] }, // primary
         });
 
         doc.save(`finance_${getActiveDataKey().replace('financeData_', '')}.pdf`);
@@ -53,16 +62,28 @@ export default function ExportScreen({ data }) {
       if (format === 'xlsx') {
         const { utils, writeFile } = await import('xlsx');
 
-        const worksheetData = [
-          ['Title', 'Amount', 'Type', 'Tags', 'Date'],
-          ...data.map(item => [
+        const summaryHeader = [['Summary']];
+        const summaryData = [
+            ['Income', income],
+            ['Spent', expense],
+            ['Balance', balance],
+            [], // spacer
+        ];
+        const tableHeader = [['Title', 'Amount', 'Type', 'Tags', 'Date']];
+        const tableData = data.map(item => [
             item.title,
             item.amount,
-            item.type === 'income' ? 'Income' : 'Expense',
+            item.type,
             item.tags || '',
-            item.date
-          ])
-        ];
+            new Date(item.date).toLocaleDateString('en-IN'),
+        ]);
+
+        const worksheetData = [
+            ...summaryHeader,
+            ...summaryData,
+            ...tableHeader,
+            ...tableData
+        ]
 
         const ws = utils.aoa_to_sheet(worksheetData);
         const wb = utils.book_new();
@@ -127,14 +148,16 @@ export default function ExportScreen({ data }) {
             <div className="flex flex-col space-y-3">
               <button
                 onClick={() => handleExport('pdf')}
-                className="flex items-center justify-center px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+                className="flex items-center justify-center px-4 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                disabled={data.length === 0}
               >
                 <FileText size={18} className="mr-2" />
                 Export as PDF
               </button>
               <button
                 onClick={() => handleExport('xlsx')}
-                className="flex items-center justify-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+                className="flex items-center justify-center px-4 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                disabled={data.length === 0}
               >
                 <Grid size={18} className="mr-2" />
                 Export as XLSX
@@ -146,15 +169,20 @@ export default function ExportScreen({ data }) {
 
       {/* Floating Export Button (Mobile Only) */}
       <button
-        onClick={() => setIsExportMenuOpen(!isExportMenuOpen)}
-        className="fixed bottom-24 right-4 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition z-30 md:hidden"
+        onClick={() => {
+          if (data.length > 0) {
+            setIsExportMenuOpen(!isExportMenuOpen);
+          }
+        }}
+        className="fixed bottom-24 right-4 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary-dark transition z-30 md:hidden disabled:bg-gray-300 disabled:cursor-not-allowed"
         aria-label="Export"
+        disabled={data.length === 0}
       >
         <Download size={24} />
       </button>
 
       {/* Export Menu (pops up) */}
-      {isExportMenuOpen && (
+      {isExportMenuOpen && data.length > 0 && (
         <div
             className="fixed bottom-36 right-4 bg-white border border-gray-200 rounded-lg shadow-xl overflow-hidden z-40
                     opacity-0 scale-95 animate-[fadeInGrow_0.2s_ease-out_forwards] md:hidden"
