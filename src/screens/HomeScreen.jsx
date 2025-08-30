@@ -7,6 +7,9 @@ import ActivityTable from '../components/ActivityTable';
 import { getActiveData, wasMonthExported } from '../utils/storage';
 
 // eslint-disable-next-line no-unused-vars
+import NoDataChart from '../assets/illustrations/no-data-chart.svg';
+
+// eslint-disable-next-line no-unused-vars
 export default function HomeScreen({ data, setData }) {
   const [showToast, setShowToast] = useState(false);
 
@@ -37,15 +40,15 @@ export default function HomeScreen({ data, setData }) {
   }, []);
 
   return (
-    <div className="px-4 pt-4 pb-16">
+    <div className="px-4 pt-4 pb-16 md:pt-8 md:px-6">
       {/* Sticky Header */}
-      <div className="sticky top-0 bg-white/80 backdrop-blur-md border border-gray-200 rounded-xl shadow-sm p-4 mb-6 grid grid-cols-2 gap-4 z-10">
+      <div className="md:static sticky top-0 bg-white/80 backdrop-blur-md border border-gray-200 rounded-xl shadow-sm p-4 mb-6 grid grid-cols-2 gap-4 z-10">
         <div>
           <p className="text-sm text-gray-600 flex items-center">
             <Wallet size={16} className="mr-1" />
             Available Balance
           </p>
-          <p className={`text-xl font-bold ${balance >= 0 ? 'text-success' : 'text-danger'}`}>
+          <p className={`text-xl md:text-2xl font-bold ${balance >= 0 ? 'text-success' : 'text-danger'}`}>
             ₹{balance.toLocaleString()}
           </p>
         </div>
@@ -54,7 +57,7 @@ export default function HomeScreen({ data, setData }) {
             <TrendingUp size={16} className="mr-1" />
             Monthly Income
           </p>
-          <p className="text-xl font-bold text-primary">
+          <p className="text-xl md:text-2xl font-bold text-primary">
             ₹{income.toLocaleString()}
           </p>
         </div>
@@ -62,15 +65,26 @@ export default function HomeScreen({ data, setData }) {
 
       {/* Chart Placeholder (we'll enhance later) */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
-        <h2 className="text-lg font-semibold mb-4">Monthly Overview</h2>
-        <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">
-          [Chart: Income vs Expense]
-        </div>
+        <h2 className="text-lg md:text-xl font-semibold mb-4">Monthly Overview</h2>
+        {data.length > 0 ? (
+          <div className="w-full h-40 md:h-64 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">
+            [Chart: Income vs Expense]
+          </div>
+        ) : (
+          <div className="text-center py-6 text-gray-500">
+            <img
+              src={NoDataChart}
+              alt="No data"
+              className="w-16 h-16 mx-auto mb-2 opacity-50"
+            />
+            <p className="text-sm">No data for chart</p>
+          </div>
+        )}
       </div>
 
       {/* Recent Activities */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
-        <h2 className="text-lg font-semibold mb-3">Recent Activities</h2>
+        <h2 className="text-lg md:text-xl font-semibold mb-3">Recent Activities</h2>
         <ActivityTable entries={data.slice(0, 5)} limitView />
       </div>
 

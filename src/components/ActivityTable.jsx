@@ -1,5 +1,5 @@
 // src/components/ActivityTable.jsx
-import { Trash2 } from 'lucide-react';
+import NoDataTable from '../assets/illustrations/no-data-table.svg';
 
 // eslint-disable-next-line no-unused-vars
 export default function ActivityTable({ entries = [], limitView }) {
@@ -7,7 +7,7 @@ export default function ActivityTable({ entries = [], limitView }) {
     return (
       <div className="text-center py-6 text-gray-500">
         <img
-          src="https://tailwindui.com/img/empty-state/empty-illustration.svg"
+          src={NoDataTable}
           alt="No data"
           className="w-16 h-16 mx-auto mb-2 opacity-50"
         />
