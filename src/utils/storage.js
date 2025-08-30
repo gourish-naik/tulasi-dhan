@@ -1,5 +1,6 @@
 const CURRENT_MONTH_KEY = 'currentMonth';
 const EXPORTED_FLAG_PREFIX = 'exported_';
+const MANUAL_EXPORT_FLAG_PREFIX = 'manualExport_';
 
 // Get current month string: "2025_03" example
 function getThisMonthKey() {
@@ -25,15 +26,27 @@ function saveActiveData(entries) {
   localStorage.setItem(key, JSON.stringify(entries));
 }
 
-// Check if month was exported
+// Check if month was exported (auto)
 function wasMonthExported(year, month) {
   const key = `${EXPORTED_FLAG_PREFIX}${year}_${String(month).padStart(2, '0')}`;
   return localStorage.getItem(key) === 'true';
 }
 
-// Mark month as exported
+// Mark month as exported (auto)
 function markMonthAsExported(year, month) {
   const key = `${EXPORTED_FLAG_PREFIX}${year}_${String(month).padStart(2, '0')}`;
+  localStorage.setItem(key, 'true');
+}
+
+// Check if month was manually exported
+function wasMonthManuallyExported(year, month) {
+  const key = `${MANUAL_EXPORT_FLAG_PREFIX}${year}_${String(month).padStart(2, '0')}`;
+  return localStorage.getItem(key) === 'true';
+}
+
+// Mark month as manually exported
+function markMonthAsManuallyExported(year, month) {
+  const key = `${MANUAL_EXPORT_FLAG_PREFIX}${year}_${String(month).padStart(2, '0')}`;
   localStorage.setItem(key, 'true');
 }
 
@@ -62,5 +75,7 @@ export {
   setCurrentMonth,
   wasMonthExported,
   markMonthAsExported,
-  archiveCurrentMonth
+  archiveCurrentMonth,
+  wasMonthManuallyExported,
+  markMonthAsManuallyExported
 };

@@ -2,13 +2,13 @@ import { Home, Plus, Download } from 'lucide-react';
 
 export default function NavbarBottom({ active }) {
   const navItems = [
-    { name: 'home', label: 'Home', icon: Home, to: '/' },
-    { name: 'add', label: 'Add', icon: Plus, to: '/add' },
-    { name: 'export', label: 'Export', icon: Download, to: '/export' },
+    { name: 'home', label: 'Home', icon: Home, to: '#home' },
+    { name: 'add', label: 'Add', icon: Plus, to: '#add' },
+    { name: 'export', label: 'Export', icon: Download, to: '#export' },
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 flex justify-around items-center shadow-lg">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 px-4 py-2 flex justify-around items-center shadow-lg md:hidden">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = active === item.name;
