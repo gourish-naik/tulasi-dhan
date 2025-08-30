@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt', 'icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Finance Tracker',
-        short_name: 'FinTrack',
-        description: 'Track income, expenses, and export monthly reports — offline-first PWA.',
+        name: 'Tulasi Dhan',
+        short_name: 'TulasiDhan',
+        description: '🌿 Tulasi Dhan — Helping you track the way your money flows, with peace of mind.',
         theme_color: '#1d4ed8',
         background_color: '#ffffff',
         display: 'standalone',
@@ -36,7 +36,7 @@ export default defineConfig({
           },
         ],
       },
-      
+
       navigateFallback: 'index.html',
 
       devOptions: {
