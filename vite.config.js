@@ -36,10 +36,13 @@ export default defineConfig({
           },
         ],
       },
+      
+      navigateFallback: 'index.html',
+
       devOptions: {
         enabled: true,
-        navigateFallback: 'index.html',
       },
+
       injectRegister: 'auto'
     }),
   ],
